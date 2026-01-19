@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#MISE description="scan tf project with tfsec"
+
+set -e
+
+
+cd "$MISE_CONFIG_ROOT" || exit 1
+
+echo "Scanning Terraform project with tfsec..."
+tfsec . --config-file=.tfsec/config.yml
+echo "✓ Terraform project scanned successfully."

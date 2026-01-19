@@ -1,0 +1,19 @@
+# Configuration tfsec
+# Documentation: https://aquasecurity.github.io/tfsec/
+
+# Exclure certains checks si nécessaire
+# exclude:
+#   - AWS001
+#   - AWS002
+
+# Sévérité minimale pour faire échouer (LOW, MEDIUM, HIGH, CRITICAL)
+severity: MEDIUM
+
+# Ignorer les fichiers/dossiers
+exclude_paths:
+  - .terraform/
+  - .git/
+  - tests/
+
+# Configuration pour AWS
+minimum-severity: MEDIUM

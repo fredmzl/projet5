@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+#MISE description="setup local project tools"
+
+set -e
+cd "$MISE_CONFIG_ROOT" || exit 1
+
+# Initialisation de tflint
+echo "🔧 Initialisation de tflint..."
+tflint --init
+
+# Installation des hooks pre-commit
+echo "🔧 Installation des hooks pre-commit..."
+pre-commit install
+
+# Installation des dépendances Go pour Terratest
+if command_exists go; then
+    echo "📦 Installation des dépendances Terratest..."
+    cd tests && go mod download && cd ..
+    echo "✅ Dépendances Terratest installées"
+fi
+
+echo ""
+echo "✨ Installation terminée avec succès !"
+echo ""
+echo "📝 Prochaines étapes :"
+echo "   1. Exécuter 'mise check-all' pour vérifier votre code"
+echo "   2. Exécuter 'mise test-quick' pour lancer les tests rapides"
+echo "   3. Générer la documentation avec 'mise doc:start'"

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+#MISE description="Running terratest tests"
+
+set -e
+
+
+cd "$MISE_CONFIG_ROOT" || exit 1
+
+# Recursively format all Terraform files in the current directory and subdirectories
+echo "Lauching terratest tests..."
+cd tests || exit 1
+go test -v -timeout 30m
+cd .. || exit 1
+echo "✓ Terratest tests completed successfully."

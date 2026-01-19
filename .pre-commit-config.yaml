@@ -1,0 +1,17 @@
+repos:
+- repo: https://github.com/qoomon/git-conventional-commits
+  rev: v2.7.2
+  hooks:
+    - id: conventional-commits
+
+- repo: https://github.com/antonbabenko/pre-commit-terraform
+  rev: v1.96.2
+  hooks:
+    - id: terraform_fmt
+    - id: terraform_validate
+    - id: terraform_tflint
+      args:
+        - --args=--config=__GIT_WORKING_DIR__/.tflint.hcl
+    - id: terraform_tfsec
+      args:
+        - --args=--soft-fail

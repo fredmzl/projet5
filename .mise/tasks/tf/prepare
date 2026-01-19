@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+#MISE description="prepare for terraform tasks"
+
+set -e
+
+cd "$MISE_CONFIG_ROOT" || exit 1
+
+# Initialize Terraform if not already initialized
+if [ ! -d ".terraform" ]; then
+    echo "Initializing Terraform..."
+    terraform init
+fi
+
+# # Select or create the Terraform workspace
+if terraform workspace list | grep -q "^\* $TF_WORKSPACE$"; then
+    echo "Using existing Terraform workspace: $TF_WORKSPACE"
+else
+    echo "Creating and switching to Terraform workspace: $TF_WORKSPACE"
+    terraform workspace new "$TF_WORKSPACE"
+fi
+
+mkdir -p .ssh
+
+# # Generate SSH keys if they do not exist
+if [ ! -f ".ssh/default.key" ] || [ ! -f ".ssh/default.key.pub" ]; then
+    echo "Generating SSH key pair..."
+    ssh-keygen -t ed25519 -f .ssh/default.key -N ""
+else
+    echo "SSH key pair already exists."
+fi
+
+echo "✓ Terraform is prepared in workspace: $TF_WORKSPACE"

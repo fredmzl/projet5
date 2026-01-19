@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#MISE description="Analyze files with tflint"
+
+set -e
+
+cd "$MISE_CONFIG_ROOT" || exit 1
+
+echo "Analyzing Terraform files with tflint..."
+tflint --config .tflint.hcl
+echo "✓ Terraform files analyzed successfully."

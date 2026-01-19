@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+#MISE description="Running all tf checks: fmt, lint, scan, test"
+
+set -e
+
+
+cd "$MISE_CONFIG_ROOT" || exit 1
+
+
+echo "Lauching all checks..."
+mise tf:fmt
+terraform validate
+mise tf:lint
+mise tf:scan
+echo "✓ All checks completed successfully."

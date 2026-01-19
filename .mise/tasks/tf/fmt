@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#MISE description="recursively format all Terraform files"
+
+set -e
+
+cd "$MISE_CONFIG_ROOT" || exit 1
+
+# Recursively format all Terraform files in the current directory and subdirectories
+echo "Formatting Terraform files..."
+terraform fmt -recursive
+echo "✓ Terraform files formatted successfully."
